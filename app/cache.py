@@ -1,0 +1,34 @@
+import hashlib
+import json
+
+import redis.asyncio as aioredis
+
+from app.config import settings
+
+_redis: aioredis.Redis | None = None
+
+
+async def _get_redis() -> aioredis.Redis:
+    global _redis
+    if _redis is None:
+        _redis = aioredis.from_url(settings.redis_url)
+    return _redis
+
+
+def _key(query: str) -> str:
+    return "search:" + hashlib.md5(query.lower().strip().encode()).hexdigest()
+
+
+async def get_cached(query: str) -> dict | None:
+    if settings.cache_ttl <= 0:
+        return None
+    r = await _get_redis()
+    val = await r.get(_key(query))
+    return json.loads(val) if val else None
+
+
+async def set_cached(query: str, data: dict) -> None:
+    if settings.cache_ttl <= 0:
+        return
+    r = await _get_redis()
+    await r.setex(_key(query), settings.cache_ttl, json.dumps(data))
