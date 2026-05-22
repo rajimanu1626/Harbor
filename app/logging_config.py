@@ -36,20 +36,21 @@ def init_sentry() -> None:
         ],
     )
 
-    import sentry_sdk as _sdk
+    if settings.sentry_capture_startup_event:
+        import sentry_sdk as _sdk
 
-    _sdk.logger.info(
-        "Harbor Sentry logging enabled",
-        attributes={
-            "harbor_startup": True,
-            "environment": settings.sentry_environment,
-        },
-    )
-    _sdk.capture_message(
-        "Harbor API started — Sentry connected",
-        level="info",
-    )
-    _sdk.flush(timeout=5)
+        _sdk.logger.info(
+            "Harbor Sentry logging enabled",
+            attributes={
+                "harbor_startup": True,
+                "environment": settings.sentry_environment,
+            },
+        )
+        _sdk.capture_message(
+            "Harbor API started - Sentry connected",
+            level="info",
+        )
+        _sdk.flush(timeout=5)
 
 
 def setup_logging() -> None:

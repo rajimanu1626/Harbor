@@ -30,7 +30,7 @@ Copy the template and edit values locally:
 cp .env.example .env
 ```
 
-**Do not commit `.env`** or API keys; `.env` is gitignored. See **Configuration That Affects Endpoints** below for variable descriptions.
+**Do not commit `.env`** or API keys; `.env` is gitignored. See **Configuration That Affects Endpoints** below for variable descriptions. For the Sentry to Codex to GitHub workflow, see [docs/SENTRY_CODEX_GITHUB.md](docs/SENTRY_CODEX_GITHUB.md).
 
 ## Quickstart
 

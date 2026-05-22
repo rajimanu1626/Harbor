@@ -17,13 +17,13 @@ class Settings(BaseSettings):
     max_results: int = 5
     max_content_chars: int = 3000
 
-    sentry_dsn: str = (
-        "https://0a3a3e2ca666479c023e3317356e1161@o4511432117190656.ingest.us.sentry.io/4511432124530688"
-    )
+    sentry_dsn: str = ""
     sentry_environment: str = "development"
-    sentry_send_pii: bool = True
+    sentry_send_pii: bool = False
     sentry_traces_sample_rate: float = 1.0
     sentry_profiles_sample_rate: float = 1.0
+    sentry_capture_startup_event: bool = False
+    enable_debug_routes: bool = False
     log_level: str = "INFO"
 
 

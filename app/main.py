@@ -1,9 +1,10 @@
 import time
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI, Query, Request
+from fastapi import FastAPI, HTTPException, Query, Request
 
 from app.cache import get_cached, set_cached
+from app.config import settings
 from app.llm import answer_from_context
 from app.log import flush_sentry, logger
 from app.logging_config import init_sentry, setup_logging
@@ -156,6 +157,9 @@ async def debug_error(
     kind: str = Query("exception", description="exception | value | logged"),
 ):
     """Trigger test errors for Sentry (dev only)."""
+    if not settings.enable_debug_routes:
+        raise HTTPException(status_code=404, detail="Not found")
+
     log.warning("Debug error triggered", kind=kind)
     if kind == "logged":
         log.error("Simulated search failure", query="debug-test", reason="logged_only")
