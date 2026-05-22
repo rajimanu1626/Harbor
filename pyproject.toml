@@ -15,6 +15,7 @@ dependencies = [
     "python-dotenv",
     "redis",
     "sentence-transformers",
+    "sentry-sdk>=2.60.0",
     "trafilatura",
     "uvicorn[standard]",
 ]

@@ -3,6 +3,9 @@ from langchain_core.prompts import ChatPromptTemplate
 from langchain_ollama import ChatOllama
 
 from app.config import settings
+from app.log import logger
+
+log = logger(__name__)
 
 llm = ChatOllama(
     model=settings.ollama_llm_model,
@@ -27,4 +30,24 @@ qa_chain = _QA_PROMPT | llm | StrOutputParser()
 
 
 async def answer_from_context(question: str, context: str) -> str:
-    return await qa_chain.ainvoke({"context": context, "question": question})
+    log.info(
+        "LLM QA invoke",
+        question=question,
+        model=settings.ollama_llm_model,
+        context_chars=len(context),
+    )
+    try:
+        answer = await qa_chain.ainvoke({"context": context, "question": question})
+        log.info(
+            "LLM QA complete",
+            question=question,
+            answer_chars=len(answer),
+        )
+        return answer
+    except Exception:
+        log.exception(
+            "LLM QA failed",
+            question=question,
+            model=settings.ollama_llm_model,
+        )
+        raise
